@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic Air Hockey AI</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/brain.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Hidden video element for camera feed -->
+        <video class="input_video" style="display: none;"></video>
+        
+        <div class="table-border">
+            <div class="game-wrapper">
+                <!-- Canvas to draw the game and hand landmarks -->
+                <canvas class="output_canvas" width="1280" height="720"></canvas>
+                
+                <div id="scoreboard">
+                    <div class="score-box" id="scoreLeft">0</div>
+                    <div class="time-box">AIR HOCKEY</div>
+                    <div class="score-box" id="scoreRight">0</div>
+                </div>
+
+                <div id="loading" class="overlay">
+                    <h2>Loading AI Vision Models...</h2>
+                    <div class="spinner"></div>
+                </div>
+
+                <div id="startScreen" class="overlay" style="display: none;">
+                    <h1>VIRTUAL AIR HOCKEY</h1>
+                    <p>Player 1 (Left) & Player 2 (Right)</p>
+                    <div style="display: flex; gap: 20px;">
+                        <button id="btn1P">1 Player (VS AI)</button>
+                        <button id="btn2P">2 Player (Local)</button>
+                    </div>
+                    
+                    <div id="leaderboardPanel">
+                        <h3>Global Leaderboard</h3>
+                        <ul id="leaderboardList">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="namePromptScreen" class="overlay" style="display: none;">
+                    <h2>ENTER PLAYER NAMES</h2>
+                    <div class="input-group" id="p1InputDiv">
+                        <label>Player 1 (Left):</label>
+                        <input type="text" id="p1Input" placeholder="Enter Name">
+                    </div>
+                    <div class="input-group" id="p2InputDiv">
+                        <label>Player 2 (Right):</label>
+                        <input type="text" id="p2Input" placeholder="Enter Name">
+                    </div>
+                    <button id="startGameFinalBtn" style="margin-top: 30px;">Let's Play!</button>
+                </div>
+
+                <div id="gameOverScreen" class="overlay" style="display: none;">
+                    <h1 id="winnerTextDisplay" style="color: #f1c40f; font-size: 4rem;">PLAYER WINS!</h1>
+                    <p style="font-size: 1.5rem; margin-top: 20px;">Raise both hands above your head to play again.</p>
+                    <button id="mainMenuBtn" style="margin-top: 40px; background: linear-gradient(to bottom, #2980b9, #2c3e50);">Return to Main Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

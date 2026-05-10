@@ -1,0 +1,99 @@
+# Project Report: Virtual Air Hockey
+
+## 1. Project Overview
+Virtual Air Hockey is a cutting-edge, web-based sports game that leverages **Computer Vision** and **Artificial Intelligence** to provide a controller-less gaming experience. Instead of using a mouse or keyboard, players control their paddles (mallets) using real-time hand gestures captured via their webcam.
+
+- **Project Name:** Virtual Air Hockey
+- **Category:** Computer Vision-based Web Application
+- **Platform:** Web (Browser-based)
+
+---
+
+## 2. Core Features
+- **Gesture-Based Control:** Uses MediaPipe to track hand landmarks and map them to paddle coordinates.
+- **AI Opponent:** A single-player mode where users play against an AI driven by a Neural Network and predictive logic.
+- **Local Multiplayer:** Supports 2-player local matches using two separate hands.
+- **Dynamic Leaderboard:** Real-time global ranking system powered by MongoDB.
+- **Physics Engine:** Custom-built physics for puck collisions, wall bounces, and friction.
+- **Gesture-Based Reset:** Players can reset the game by raising both hands above their heads, eliminating the need for UI clicks.
+- **Immersive UI:** High-fidelity design with digital scoreboard and glowing aesthetics.
+
+---
+
+## 3. Architecture & Components
+
+### A. Frontend (Client-Side)
+- **HTML5 & Canvas:** The game arena is rendered on a dynamic canvas.
+- **Vanilla CSS:** Modern, dark-themed styling with responsive overlays.
+- **JavaScript (Logic):**
+    - **Game Engine:** Handles frame updates, scoring, and physics.
+    - **Vision Controller:** Manages the integration with the webcam and MediaPipe.
+    - **AI Engine:** Processes paddle decisions for the computer opponent.
+
+### B. Backend (Server-Side)
+- **Python (Flask):** Serves the application and provides RESTful API endpoints for the leaderboard and match recording.
+- **API Endpoints:**
+    - `GET /api/leaderboard`: Fetches the top 10 players.
+    - `POST /api/win`: Records match results and updates player statistics.
+
+### C. Database (Storage)
+- **MongoDB:** A NoSQL database used to store:
+    - **Leaderboard:** Player names and their total win counts.
+    - **Match History:** Detailed records of every game played (winner, loser, scores, timestamps).
+
+---
+
+## 4. Tools, Techniques & Libraries
+
+### Vision & AI
+- **MediaPipe Hands:** Used for real-time 21-point hand landmark detection.
+- **brain.js:** A JavaScript neural network library used to train the AI's reaction speed and decision-making behavior.
+
+### Backend
+- **Flask (v3.0.0):** Lightweight Python web framework.
+- **PyMongo (v4.6.0):** Official MongoDB driver for Python.
+
+### Frontend
+- **Google Fonts:** Uses 'Roboto', 'Digital Numbers', and 'Orbitron' for a premium look.
+- **Canvas API:** For high-performance 2D rendering of the game rink, mallets, and puck.
+
+### Techniques
+- **Mirrored Video Processing:** The camera feed is mirrored to feel intuitive to the user.
+- **Elastic Collisions:** Physics calculations for puck-mallet interaction to ensure realistic bounces.
+- **Upsert Operations:** MongoDB `update_one` with `upsert=True` to efficiently track player wins.
+
+---
+
+## 5. Architecture Diagram (Conceptual)
+
+```mermaid
+graph TD
+    User[Player via Webcam] -->|Video Feed| MediaPipe[MediaPipe Hands Landmark Detection]
+    MediaPipe -->|XY Coordinates| GameEngine[JavaScript Game Engine]
+    
+    subgraph Frontend
+        GameEngine -->|Render| Canvas[HTML5 Canvas Rink]
+        GameEngine -->|Decision| AI[brain.js Neural Network]
+    end
+    
+    subgraph Backend
+        Flask[Python Flask Server]
+        Flask -->|REST API| LeaderboardAPI[Leaderboard & Match API]
+    end
+    
+    subgraph Database
+        MongoDB[(Local MongoDB)]
+    end
+    
+    LeaderboardAPI <--> MongoDB
+    GameEngine <--> LeaderboardAPI
+```
+
+---
+
+## 6. Project Structure
+- `app.py`: The Flask server and API backend.
+- `index.html`: The main UI and game container.
+- `script.js`: The "brain" of the project containing physics, vision logic, and AI.
+- `style.css`: Modern styling and animations.
+- `requirements.txt`: Python dependencies.
